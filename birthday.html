@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Birthday</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:sans-serif}
+body{overflow:hidden;transition:0.5s}
+
+/* PAGE */
+.page{
+position:absolute;
+width:100%;
+height:100vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+text-align:center;
+padding:20px;
+opacity:0;
+pointer-events:none;
+transition:opacity 0.6s ease;
+}
+
+.page.active{
+opacity:1;
+pointer-events:auto;
+}
+
+/* PAGE 1 */
+#page1{
+background:#111;
+color:white;
+}
+
+/* PAGE 2 & 3 */
+#page2,#page3{
+background:#ffc0cb;
+color:#333;
+overflow:hidden;
+}
+
+button{
+margin-top:20px;
+padding:10px 20px;
+border:none;
+border-radius:8px;
+cursor:pointer;
+}
+
+/* FOTO */
+.photo{
+width:250px;
+height:250px;
+border-radius:50%;
+object-fit:cover;
+border:6px solid white;
+margin:20px 0;
+}
+
+/* LOVE */
+.love{
+position:absolute;
+color:#ff4d6d;
+font-size:20px;
+animation:float 5s linear infinite;
+}
+@keyframes float{
+0%{transform:translateY(100vh);opacity:1}
+100%{transform:translateY(-10vh);opacity:0}
+}
+
+#loading{display:none;margin-top:15px}
+</style>
+</head>
+<body>
+
+<!-- PAGE 1 -->
+<div class="page active" id="page1">
+<h2>Apakah benar ini Risma Sri Rahayu?</h2>
+
+<div>
+<button onclick="verify(true)">Benar</button>
+<button onclick="verify(false)">Bukan</button>
+</div>
+
+<div id="loading">Memverifikasi...</div>
+<p id="result"></p>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page" id="page2">
+<h2>HAPPY BIRTHDAY🥳</h2>
+<img src="./rsm.jpg" class="photo">
+<p id="text2"></p>
+<button id="btnNext" style="display:none" onclick="goPage3()">Klik Lanjut</button>
+</div>
+
+<!-- PAGE 3 -->
+<div class="page" id="page3">
+<img src="./rsmm.jpg" class="photo">
+<p id="text3"></p>
+<p style="margin-top:20px">-Addin Mumu Muhammad Nur 💌</p>
+</div>
+
+<script>
+function switchPage(from,to){
+document.getElementById(from).classList.remove("active");
+setTimeout(()=>{
+document.getElementById(to).classList.add("active");
+},300);
+}
+
+function verify(correct){
+let loading=document.getElementById("loading");
+let result=document.getElementById("result");
+let buttons=document.querySelectorAll("#page1 button");
+
+buttons.forEach(b=>b.disabled=true);
+loading.style.display="block";
+result.innerHTML="";
+
+setTimeout(()=>{
+loading.style.display="none";
+if(correct){
+result.innerHTML="✔ Verifikasi diterima";
+setTimeout(()=>{
+switchPage("page1","page2");
+startLove();
+typeText2();
+},1000);
+}else{
+result.innerHTML="❌ Verifikasi gagal";
+buttons.forEach(b=>b.disabled=false);
+}
+},1500);
+}
+
+/* LOVE */
+function startLove(){
+setInterval(()=>{
+let love=document.createElement("div");
+love.className="love";
+love.style.left=Math.random()*100+"vw";
+love.innerHTML="❤";
+document.body.appendChild(love);
+setTimeout(()=>love.remove(),5000);
+},400);
+}
+
+/* TYPE EFFECT */
+function typeWriter(text,element,callback){
+let i=0;
+function typing(){
+if(i<text.length){
+element.innerHTML+=text.charAt(i);
+i++;
+setTimeout(typing,30);
+}else{
+if(callback)callback();
+}
+}
+typing();
+}
+
+/* PAGE 2 TEXT */
+function typeText2(){
+let text=`Selamat yah udah bertahan hidup setahun lagi hehe 😆
+
+Semoga panjang umur ✨
+Di mudahkan rezekinya 💸
+Disehatkan fisik dan hatinya 💖
+Serta selalu diberikan kebahagiaan yah 😆`;
+
+let el=document.getElementById("text2");
+el.innerHTML="";
+typeWriter(text,el,()=>{
+document.getElementById("btnNext").style.display="inline-block";
+});
+}
+
+/* PAGE 3 */
+function goPage3(){
+switchPage("page2","page3");
+typeText3();
+}
+
+function typeText3(){
+let text=`Jaga pola makannya dih 🔥
+Sakit lagi nanti 🤕
+Repot tau ga sih wkwkwk 🤣 canda doang.
+
+Semoga tahun ini lebih indah dari tahun tahun sebelumnya yah 🌸✨
+
+Btw 2026 masih htsan? 🤭🤣
+Wkwkwkwk apaan tuch alay hahahaha 😜`;
+
+let el=document.getElementById("text3");
+el.innerHTML="";
+typeWriter(text,el);
+}
+</script>
+
+</body>
+</html>
